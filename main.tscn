@@ -2,6 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://o2bje4mjtrc2" path="res://blob.tscn" id="1_ig7tw"]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0xm2m"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_h2yge"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1bvp3"]
+normal = Vector2(0, 1)
+
 [node name="Node2D" type="Node2D" unique_id=1242748429]
 
 [node name="Blob1" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
@@ -11,3 +22,19 @@ position = Vector2(150, 150)
 position = Vector2(900, 500)
 color = Color(1, 0.38071358, 0.87050736, 1)
 action = &"forward-p2"
+
+[node name="Murs" type="StaticBody2D" parent="." unique_id=154067458]
+
+[node name="Gauche" type="CollisionShape2D" parent="Murs" unique_id=1727683763]
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="Droite" type="CollisionShape2D" parent="Murs" unique_id=275328102]
+position = Vector2(1920, 0)
+shape = SubResource("WorldBoundaryShape2D_0xm2m")
+
+[node name="Bas" type="CollisionShape2D" parent="Murs" unique_id=1647288266]
+position = Vector2(0, 1080)
+shape = SubResource("WorldBoundaryShape2D_h2yge")
+
+[node name="Haut" type="CollisionShape2D" parent="Murs" unique_id=809460640]
+shape = SubResource("WorldBoundaryShape2D_1bvp3")
