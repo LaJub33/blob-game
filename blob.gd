@@ -19,7 +19,7 @@ var hold := 0.0                         # durée d'appui en cours
 
 func _ready() -> void:
 	gravity_scale = 0.0
-	linear_damp = 3.2
+	linear_damp = 2.7
 	lock_rotation = true
 
 func _physics_process(delta: float) -> void:

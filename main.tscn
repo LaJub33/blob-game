@@ -4,5 +4,10 @@
 
 [node name="Node2D" type="Node2D" unique_id=1242748429]
 
-[node name="Blob" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
-position = Vector2(400, 298)
+[node name="Blob1" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
+position = Vector2(150, 150)
+
+[node name="Blob2" parent="." unique_id=1888306551 instance=ExtResource("1_ig7tw")]
+position = Vector2(900, 500)
+color = Color(1, 0.38071358, 0.87050736, 1)
+action = &"forward-p2"
