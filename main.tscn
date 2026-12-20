@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://by8eldetv5gi6"]
 
+[ext_resource type="PackedScene" uid="uid://bqwgap1kbb45y" path="res://plateforme.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://q87doyhrdaux" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://o2bje4mjtrc2" path="res://blob.tscn" id="1_ig7tw"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
@@ -13,13 +15,17 @@ normal = Vector2(-1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1bvp3"]
 normal = Vector2(0, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1242748429]
+[node name="Main" type="Node2D" unique_id=1242748429]
+script = ExtResource("1_h2yge")
+
+[node name="Plateforme" parent="." unique_id=476552895 instance=ExtResource("1_0xm2m")]
+position = Vector2(960, 540)
 
 [node name="Blob1" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
-position = Vector2(150, 150)
+position = Vector2(733, 335)
 
 [node name="Blob2" parent="." unique_id=1888306551 instance=ExtResource("1_ig7tw")]
-position = Vector2(900, 500)
+position = Vector2(1173, 728)
 color = Color(1, 0.38071358, 0.87050736, 1)
 action = &"forward-p2"
 
