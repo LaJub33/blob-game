@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://o2bje4mjtrc2"]
+
+[ext_resource type="Script" uid="uid://wcomyijdhptj" path="res://blob.gd" id="1_iplyg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+bounce = 0.8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
+radius = 40.0
+
+[node name="Blob" type="RigidBody2D" unique_id=1438454760]
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+script = ExtResource("1_iplyg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1134650703]
+shape = SubResource("CircleShape2D_7dm0k")
