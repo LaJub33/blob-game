@@ -1,6 +1,6 @@
 extends RigidBody2D
 
-signal fell                              # émis quand le blob a fini de tomber
+signal fell(blob: Node)
 
 @export var color: Color = Color("ff6b5e")
 @export var action: StringName = &"forward-p1"
@@ -20,19 +20,40 @@ const FALL_TIME := 0.7
 
 var aim := 0.0
 var hold := 0.0
+var active := false          # false pendant le compte à rebours
 var falling := false
 var fall_t := 0.0
 var platform: Node
 
+var _layer := 1
+var _mask := 1
+var _reset_to: Variant = null
 
 func _enter_tree() -> void:
 	add_to_group("blobs")
-	
+
 func _ready() -> void:
 	gravity_scale = 0.0
 	linear_damp = 3.2
 	lock_rotation = true
+	_layer = collision_layer
+	_mask = collision_mask
 	platform = get_tree().get_first_node_in_group("platform")
+
+func reset_at(pos: Vector2, facing: float) -> void:
+	_reset_to = pos
+	aim = facing
+	hold = 0.0
+	falling = false
+	fall_t = 0.0
+	collision_layer = _layer
+	collision_mask = _mask
+	linear_damp = 3.2
+	z_index = 0
+	sleeping = false
+	show()
+	set_physics_process(true)
+	queue_redraw()
 
 func _physics_process(delta: float) -> void:
 	if falling:
@@ -40,7 +61,12 @@ func _physics_process(delta: float) -> void:
 		if fall_t >= FALL_TIME:
 			hide()
 			set_physics_process(false)
-			fell.emit()
+			fell.emit(self)
+		queue_redraw()
+		return
+
+	if not active:
+		aim += turn_speed * TAU * delta
 		queue_redraw()
 		return
 
@@ -59,16 +85,22 @@ func _physics_process(delta: float) -> void:
 
 func _start_fall() -> void:
 	falling = true
-	collision_layer = 0      # ne percute plus personne
+	collision_layer = 0
 	collision_mask = 0
-	linear_damp = 1.0        # continue sur sa lancée en tombant
-	z_index = -1             # passe sous la plateforme
+	linear_damp = 1.0
+	z_index = -1
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if _reset_to != null:
+		state.transform = Transform2D(0.0, _reset_to)
+		state.linear_velocity = Vector2.ZERO
+		state.angular_velocity = 0.0
+		_reset_to = null
+		return
 	state.linear_velocity = state.linear_velocity.limit_length(max_speed)
 
 func _draw() -> void:
-	var s := 1.0 - fall_t / FALL_TIME     # rétrécit et s'efface pendant la chute
+	var s := 1.0 - fall_t / FALL_TIME
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(s, s))
 	draw_circle(Vector2.ZERO, radius, Color(color, s))
 	if falling:
