@@ -44,6 +44,7 @@ func _ready() -> void:
 # ---------- manches ----------
 
 func start_round() -> void:
+	platform.pick_random_shape()
 	round_over = false
 	last_fallen = null
 	for i in blobs.size():
@@ -53,7 +54,7 @@ func start_round() -> void:
 	_update_scores()
 
 	for n in [3, 2, 1]:
-		_show(str(n))
+		_show("%d\n%s" % [n, platform.shape_name])
 		await get_tree().create_timer(countdown / 3.0).timeout
 	_show("Go !")
 	for b in blobs:

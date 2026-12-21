@@ -13,9 +13,9 @@ func setup(p_blobs: Array, p_corners: Array) -> void:
 	queue_redraw()
 
 func corner_pos(i: int) -> Vector2:
-	var size := get_viewport_rect().size
+	var vp := get_viewport_rect().size
 	var c: Vector2 = corners[i]
-	return Vector2(0.0 if c.x < 0 else size.x, 0.0 if c.y < 0 else size.y)
+	return Vector2(0.0 if c.x < 0 else vp.x, 0.0 if c.y < 0 else vp.y)
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventScreenTouch:

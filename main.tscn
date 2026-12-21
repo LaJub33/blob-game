@@ -23,6 +23,8 @@ script = ExtResource("1_h2yge")
 
 [node name="Plateforme" parent="." unique_id=476552895 instance=ExtResource("1_0xm2m")]
 position = Vector2(960, 540)
+shape = 5
+extent = 400.0
 
 [node name="Blob1" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
 position = Vector2(733, 335)
