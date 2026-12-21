@@ -30,6 +30,8 @@ var _layer := 1
 var _mask := 1
 var _reset_to: Variant = null
 
+var touch_held := false
+
 func _enter_tree() -> void:
 	add_to_group("blobs")
 
@@ -75,7 +77,7 @@ func _physics_process(delta: float) -> void:
 		_start_fall()
 		return
 
-	var pressed := Input.is_action_pressed(action)
+	var pressed := Input.is_action_pressed(action) or touch_held
 	hold = hold + delta if pressed else 0.0
 	if not pressed or turn_while_moving:
 		aim += turn_speed * TAU * delta

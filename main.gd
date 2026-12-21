@@ -14,6 +14,7 @@ const CORNER_PRESETS := [
 @onready var platform := $Plateforme
 @onready var hud: CanvasLayer = $HUD
 @onready var message: Label = $HUD/Message
+@onready var touch_controls := $HUD/TouchControls
 
 var blobs: Array = []
 var scores: Array[int] = []
@@ -27,6 +28,7 @@ func _ready() -> void:
 	scores.fill(0)
 	for b in blobs:
 		b.fell.connect(_on_blob_fell)
+	touch_controls.setup(blobs, CORNERS)
 	_build_score_labels()
 	start_round()
 
@@ -85,10 +87,8 @@ func _show(text: String, color := Color("ffd447")) -> void:
 func _build_score_labels() -> void:
 	for i in blobs.size():
 		var l := Label.new()
-		l.add_theme_font_size_override("font_size", 44)
-		l.add_theme_color_override("font_color", blobs[i].color)
-		l.add_theme_color_override("font_outline_color", Color("120f24"))
-		l.add_theme_constant_override("outline_size", 12)
+		l.add_theme_font_size_override("font_size", 40)
+		l.add_theme_color_override("font_color", Color("120f24"))
 		hud.add_child(l)
 		var c: Vector2 = CORNERS[i]
 		# le texte grandit vers l'intérieur de l'écran, pas vers le bord

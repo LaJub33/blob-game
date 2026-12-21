@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bqwgap1kbb45y" path="res://plateforme.tscn" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://q87doyhrdaux" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://o2bje4mjtrc2" path="res://blob.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dknepj30g8v2f" path="res://touch_controls.gd" id="4_1bvp3"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
 normal = Vector2(1, 0)
@@ -15,6 +16,8 @@ normal = Vector2(-1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1bvp3"]
 normal = Vector2(0, 1)
 
+[sub_resource type="FontVariation" id="FontVariation_1bvp3"]
+
 [node name="Main" type="Node2D" unique_id=1242748429]
 script = ExtResource("1_h2yge")
 
@@ -23,7 +26,7 @@ position = Vector2(960, 540)
 
 [node name="Blob1" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
 position = Vector2(733, 335)
-color = Color(0.374875, 1, 0.9880627, 1)
+color = Color(0.036706526, 0.5839935, 0.5875, 1)
 
 [node name="Blob2" parent="." unique_id=1888306551 instance=ExtResource("1_ig7tw")]
 position = Vector2(1173, 728)
@@ -33,7 +36,7 @@ action = &"forward-p2"
 
 [node name="Blob3" parent="." unique_id=71036782 instance=ExtResource("1_ig7tw")]
 position = Vector2(1173, 728)
-color = Color(1, 0.9656015, 0.7099973, 1)
+color = Color(1, 0.99186236, 0.3022077, 1)
 player_name = "Citron"
 action = &"forward-p3"
 
@@ -73,6 +76,17 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0.07058824, 0.05882353, 0.14117648, 1)
 theme_override_constants/outline_size = 28
+theme_override_fonts/font = SubResource("FontVariation_1bvp3")
 theme_override_font_sizes/font_size = 140
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TouchControls" type="Control" parent="HUD" unique_id=59766810]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_1bvp3")
