@@ -23,12 +23,25 @@ position = Vector2(960, 540)
 
 [node name="Blob1" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
 position = Vector2(733, 335)
+color = Color(0.374875, 1, 0.9880627, 1)
 
 [node name="Blob2" parent="." unique_id=1888306551 instance=ExtResource("1_ig7tw")]
 position = Vector2(1173, 728)
-color = Color(1, 0.38071358, 0.87050736, 1)
+color = Color(0.09683716, 0.14410591, 1, 1)
 player_name = "Azur"
 action = &"forward-p2"
+
+[node name="Blob3" parent="." unique_id=71036782 instance=ExtResource("1_ig7tw")]
+position = Vector2(1173, 728)
+color = Color(1, 0.9656015, 0.7099973, 1)
+player_name = "Citron"
+action = &"forward-p3"
+
+[node name="Blob4" parent="." unique_id=556331723 instance=ExtResource("1_ig7tw")]
+position = Vector2(1173, 728)
+color = Color(1, 0.24166095, 0.295425, 1)
+player_name = "Fraise"
+action = &"forward-p4"
 
 [node name="Murs" type="StaticBody2D" parent="." unique_id=154067458]
 
