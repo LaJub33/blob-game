@@ -18,13 +18,22 @@ normal = Vector2(0, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_1bvp3"]
 
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+colors = PackedColorArray(0.105882354, 0.18431373, 0.3882353, 1, 0.011764706, 0.019607844, 0.047058824, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wigkh"]
+gradient = SubResource("Gradient_1bvp3")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
 [node name="Main" type="Node2D" unique_id=1242748429]
 script = ExtResource("1_h2yge")
 
 [node name="Plateforme" parent="." unique_id=476552895 instance=ExtResource("1_0xm2m")]
 position = Vector2(960, 540)
-shape = 5
-extent = 400.0
 
 [node name="Blob1" parent="." unique_id=1438454760 instance=ExtResource("1_ig7tw")]
 position = Vector2(733, 335)
@@ -92,3 +101,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_1bvp3")
+
+[node name="Fond" type="CanvasLayer" parent="." unique_id=4951686]
+layer = -1
+
+[node name="Degrade" type="TextureRect" parent="Fond" unique_id=351925684]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_wigkh")
+expand_mode = 1

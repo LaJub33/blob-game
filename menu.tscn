@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dxh07882sbvx4"]
+
+[ext_resource type="Script" uid="uid://c2nncvm3yjdsa" path="res://menu.gd" id="1_lti8b"]
+
+[sub_resource type="Theme" id="Theme_vsb4k"]
+default_font_size = 56
+
+[sub_resource type="Gradient" id="Gradient_aaw6g"]
+colors = PackedColorArray(0.105882354, 0.18431373, 0.3882353, 1, 0.011764706, 0.019607844, 0.047058824, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vsb4k"]
+gradient = SubResource("Gradient_aaw6g")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[node name="Menu" type="Control" unique_id=571694103]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_vsb4k")
+script = ExtResource("1_lti8b")
+
+[node name="Fond" type="TextureRect" parent="." unique_id=678723027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vsb4k")
+expand_mode = 1
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1214865375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1571458958]
+layout_mode = 2
+
+[node name="Titre" type="Label" parent="Center/VBox" unique_id=1582931791]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "Blob"
+horizontal_alignment = 1
+minimum_font_size = 100
+maximum_font_size = 110
+
+[node name="Joueurs label" type="Label" parent="Center/VBox" unique_id=1489848450]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Nombre de joueurs"
+horizontal_alignment = 1
+
+[node name="Joueurs" type="HBoxContainer" parent="Center/VBox" unique_id=906056386]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="J2" type="Button" parent="Center/VBox/Joueurs" unique_id=348544058]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "2"
+
+[node name="J3" type="Button" parent="Center/VBox/Joueurs" unique_id=2061687765]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "3"
+
+[node name="J4" type="Button" parent="Center/VBox/Joueurs" unique_id=252018527]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "4"
+
+[node name="MancheLabel" type="Label" parent="Center/VBox" unique_id=530642094]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Nombre de manches"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Center/VBox" unique_id=732738380]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Manches" type="HSlider" parent="Center/VBox/HBoxContainer" unique_id=1250138448]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 7.0
+value = 1.0
+
+[node name="NbManches" type="Label" parent="Center/VBox/HBoxContainer" unique_id=1297625922]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Jouer" type="Button" parent="Center/VBox" unique_id=700281144]
+layout_mode = 2
+text = "Jouer"

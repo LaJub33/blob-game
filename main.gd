@@ -28,11 +28,17 @@ func _layout() -> void:
 	touch_controls.queue_redraw()
 	$Murs/Droite.position.x = size.x
 	$Murs/Bas.position.y = size.y
+	platform.extent_x = size.x * 0.40
+	platform.extent_y = size.y * 0.40
 
 func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	_layout()
-	blobs = get_tree().get_nodes_in_group("blobs")
+	rounds_to_win = Config.rounds_to_win
+	var all := get_tree().get_nodes_in_group("blobs")
+	blobs = all.slice(0, Config.players)
+	for b in all.slice(Config.players):
+		b.queue_free()	
 	scores.resize(blobs.size())
 	scores.fill(0)
 	for b in blobs:

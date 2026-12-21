@@ -5,4 +5,3 @@
 [node name="Plateforme" type="Node2D" unique_id=476552895]
 position = Vector2(906, 611)
 script = ExtResource("1_1n3ly")
-extent = 0.0

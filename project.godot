@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Blob game"
-run/main_scene="uid://by8eldetv5gi6"
+run/main_scene="uid://dxh07882sbvx4"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Config="*uid://cwr16yr6xairx"
 
 [display]
 

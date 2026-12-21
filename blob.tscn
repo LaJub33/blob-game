@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://wcomyijdhptj" path="res://blob.gd" id="1_iplyg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
-bounce = 0.8
+friction = 0.0
+bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
 radius = 40.0

@@ -1,94 +1,125 @@
 @tool
 extends Node2D
 
-const SHAPE_NAMES := ["Le Disque", "Le Carré", "L'Anneau", "La Croix", "Les Îles", "Le Losange"]
+const NAMES := ["L'Îlot", "L'Atoll", "Le Gruyère", "L'Éponge"]   # selon le nombre de trous
 
-@export_enum("Disque", "Carré", "Anneau", "Croix", "Îles", "Losange") var shape := 0:
-	set(value):
-		shape = value
+@export var extent_x := 700.0:
+	set(v):
+		extent_x = v
 		_build()
-@export var extent := 420.0:          # demi-taille de la plateforme, en pixels
-	set(value):
-		extent = value
+@export var extent_y := 420.0:
+	set(v):
+		extent_y = v
 		_build()
-@export var depth := 36.0
+@export var rng_seed := 1:
+	set(v):
+		rng_seed = v
+		_build()
+@export_range(0, 3) var max_holes := 3
+@export var wobble := 0.12            # amplitude des bosses du contour
+@export var depth := 10.0
 @export var top_color := Color("e9e4ff")
 @export var side_color := Color("8b80c9")
 
 var polygons: Array[PackedVector2Array] = []
-var shape_name: String:
-	get: return SHAPE_NAMES[shape]
+var holes: Array[PackedVector2Array] = []
+var hole_info: Array[Vector3] = []    # x, y = centre ; z = rayon d'encombrement
+var shape_name := ""
 
 func _enter_tree() -> void:
 	add_to_group("platform")
 	_build()
 
 func pick_random_shape() -> void:
-	var k := shape
-	while k == shape:
-		k = randi() % SHAPE_NAMES.size()
-	shape = k
+	rng_seed = randi()                 # le setter reconstruit la plateforme
 
-# ---------- construction des formes ----------
+# ---------- génération ----------
 
 func _build() -> void:
-	var s := extent
-	polygons.clear()
-	match shape:
-		0:  # Disque
-			polygons.append(_circle(Vector2.ZERO, s))
-		1:  # Carré aux coins arrondis
-			polygons.append(_rrect(0.86 * s, 0.86 * s, 0.22 * s))
-		2:  # Anneau = deux demi-anneaux qui se chevauchent un peu
-			polygons.append(_band(0.34 * s, s, -0.03, PI + 0.03))
-			polygons.append(_band(0.34 * s, s, PI - 0.03, TAU + 0.03))
-		3:  # Croix = deux rectangles arrondis superposés
-			polygons.append(_rrect(s, 0.4 * s, 0.12 * s))
-			polygons.append(_rrect(0.4 * s, s, 0.12 * s))
-		4:  # Îles = deux disques + un pont
-			polygons.append(_circle(Vector2(0.58 * s, 0), 0.46 * s))
-			polygons.append(_circle(Vector2(-0.58 * s, 0), 0.46 * s))
-			polygons.append(PackedVector2Array([
-				Vector2(-0.6 * s, -0.15 * s), Vector2(0.6 * s, -0.15 * s),
-				Vector2(0.6 * s, 0.15 * s), Vector2(-0.6 * s, 0.15 * s)]))
-		5:  # Losange
-			polygons.append(PackedVector2Array([
-				Vector2(0, -s), Vector2(s, 0), Vector2(0, s), Vector2(-s, 0)]))
+	if extent_x <= 0.0 or extent_y <= 0.0:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = rng_seed
+
+	var outer := _blob(Vector2.ZERO, Vector2(extent_x, extent_y), wobble, rng)
+
+	holes.clear()
+	hole_info.clear()
+	var wanted := rng.randi_range(0, max_holes)
+	var tries := 0
+	while holes.size() < wanted and tries < 60:
+		tries += 1
+		var c := Vector2(rng.randf_range(-0.6, 0.6) * extent_x, rng.randf_range(-0.45, 0.45) * extent_y)
+		var r := rng.randf_range(0.12, 0.2) * extent_y
+		var stretch := rng.randf_range(1.0, 1.6)
+		if _too_close(c, r * stretch):
+			continue
+		holes.append(_blob(c, Vector2(r * stretch, r), 0.2, rng))
+		hole_info.append(Vector3(c.x, c.y, r * stretch))
+
+	shape_name = NAMES[holes.size()]
+	polygons = _cut(outer)
 	queue_redraw()
 
-func _circle(center: Vector2, r: float, n := 64) -> PackedVector2Array:
+func _too_close(c: Vector2, r: float) -> bool:
+	for h in hole_info:
+		if c.distance_to(Vector2(h.x, h.y)) < r + h.z + 0.25 * extent_y:
+			return true
+	return false
+
+## Forme molle : une ellipse dont le rayon ondule.
+func _blob(center: Vector2, radii: Vector2, amp: float, rng: RandomNumberGenerator, n := 72) -> PackedVector2Array:
+	var amps: Array[float] = []
+	var phases: Array[float] = []
+	for k in range(2, 6):
+		amps.append(rng.randf_range(0.3, 1.0) * amp / (k - 1))
+		phases.append(rng.randf() * TAU)
 	var pts := PackedVector2Array()
 	for i in n:
-		pts.append(center + Vector2.from_angle(TAU * i / n) * r)
+		var a := TAU * i / n
+		var r := 1.0
+		for j in amps.size():
+			r += amps[j] * sin((j + 2) * a + phases[j])
+		pts.append(center + Vector2(cos(a) * radii.x, sin(a) * radii.y) * r)
 	return pts
 
-func _rrect(hx: float, hy: float, r: float) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	var centers := [Vector2(hx - r, hy - r), Vector2(-hx + r, hy - r),
-					Vector2(-hx + r, -hy + r), Vector2(hx - r, -hy + r)]
-	for i in 4:
-		for k in 9:
-			pts.append(centers[i] + Vector2.from_angle(PI / 2 * (i + k / 8.0)) * r)
-	return pts
-
-func _band(r_in: float, r_out: float, a0: float, a1: float, n := 32) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for i in n + 1:
-		pts.append(Vector2.from_angle(lerpf(a0, a1, float(i) / n)) * r_out)
-	for i in n + 1:
-		pts.append(Vector2.from_angle(lerpf(a1, a0, float(i) / n)) * r_in)
-	return pts
+## Découpe en bandes verticales passant par le centre de chaque trou :
+## chaque trou devient une encoche, il ne reste que des polygones simples.
+func _cut(outer: PackedVector2Array) -> Array[PackedVector2Array]:
+	var result: Array[PackedVector2Array] = []
+	if holes.is_empty():
+		result.append(outer)
+		return result
+	var big := (extent_x + extent_y) * 4.0
+	var cuts: Array[float] = [-big]
+	for h in hole_info:
+		cuts.append(h.x)
+	cuts.append(big)
+	cuts.sort()
+	for i in cuts.size() - 1:
+		var x0 := cuts[i] - 1.0          # 1 px de chevauchement entre bandes
+		var x1 := cuts[i + 1] + 1.0
+		var strip := PackedVector2Array([
+			Vector2(x0, -big), Vector2(x1, -big), Vector2(x1, big), Vector2(x0, big)])
+		var pieces := Geometry2D.intersect_polygons(outer, strip)
+		for hole in holes:
+			var next: Array[PackedVector2Array] = []
+			for p in pieces:
+				next.append_array(Geometry2D.clip_polygons(p, hole))
+			pieces = next
+		result.append_array(pieces)
+	return result
 
 # ---------- dessin ----------
 
 func _draw() -> void:
 	var offset := Vector2(0, depth)
-	for poly in polygons:          # d'abord toutes les tranches…
+	for poly in polygons:
 		var side := PackedVector2Array()
 		for p in poly:
 			side.append(p + offset)
 		draw_colored_polygon(side, side_color)
-	for poly in polygons:          # …puis tous les dessus
+	for poly in polygons:
 		draw_colored_polygon(poly, top_color)
 
 # ---------- logique ----------
@@ -100,15 +131,14 @@ func contains(global_point: Vector2) -> bool:
 			return true
 	return false
 
-## Point de départ sur la diagonale `corner` (ex. Vector2(-1, 1) = bas-gauche).
-## Même logique que le prototype : on part de 70 % et on rentre jusqu'à trouver
-## un point sur la plateforme avec un peu de marge vers l'extérieur.
+## Point de départ vers le coin `corner`, en rentrant jusqu'à trouver
+## un endroit solide, avec de la marge des deux côtés (bord et trous).
 func spawn_point(corner: Vector2) -> Vector2:
-	var dir := corner.normalized()
-	var d := 0.7 * extent
-	while d > 0.0:
-		var p := dir * d
-		if contains(to_global(p)) and contains(to_global(p * 1.15)):
+	var target := Vector2(corner.x * extent_x, corner.y * extent_y) * 0.7071
+	var t := 0.8
+	while t > 0.05:
+		var p := target * t
+		if contains(to_global(p * 0.85)) and contains(to_global(p)) and contains(to_global(p * 1.15)):
 			return to_global(p)
-		d -= 4.0
+		t -= 0.02
 	return global_position
