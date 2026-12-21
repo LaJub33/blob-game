@@ -22,7 +22,16 @@ var score_labels: Array[Label] = []
 var round_over := false
 var last_fallen: Node = null
 
+func _layout() -> void:
+	var size := get_viewport_rect().size
+	platform.position = size / 2.0
+	touch_controls.queue_redraw()
+	$Murs/Droite.position.x = size.x
+	$Murs/Bas.position.y = size.y
+
 func _ready() -> void:
+	get_viewport().size_changed.connect(_layout)
+	_layout()
 	blobs = get_tree().get_nodes_in_group("blobs")
 	scores.resize(blobs.size())
 	scores.fill(0)
