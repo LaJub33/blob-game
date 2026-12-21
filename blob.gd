@@ -3,6 +3,7 @@ extends RigidBody2D
 signal fell(blob: Node)
 
 @export var color: Color = Color("ff6b5e")
+@export var player_name := "Corail"
 @export var action: StringName = &"forward-p1"
 @export var radius := 40.0
 
